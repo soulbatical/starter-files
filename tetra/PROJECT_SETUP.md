@@ -39,7 +39,7 @@ Je bouwt **nooit** zelf een Express-server vanaf nul. Je laat Tetra het project 
 
    Liever zonder terminal? Download het installatiepakket van <https://github.com/soulbatical/create-tetra/releases/latest> en open `Install Tetra.command` (Mac) of voer het in Bash uit (Linux). Daar zitten Node en npm al in; voor de lokale app heb je wel Docker nodig.
    Het commando stopt niet vanzelf: na de installatie blijft het de app draaien (stoppen met Ctrl-C, later opnieuw starten met `npm run dev:local`). Wachten op jouw goedkeuring kan lang duren; Claude moet het commando dan niet afbreken.
-3. Zodra de app in je browser open staat: zet de starter files (`PROJECT_SETUP.md`, `CODE_REVIEW.md`, en eventueel `OPDRACHT_CRM.md`) in de nieuwe map `mijn-app/`.
+3. Zodra de app in je browser openstaat: zet de starter files (`PROJECT_SETUP.md`, `CODE_REVIEW.md`, en eventueel `OPDRACHT_CRM.md`) in de nieuwe map `mijn-app/`.
 4. Open de map **`mijn-app`** in de Claude Code app en start daar een nieuw gesprek. Vanaf nu werk je altijd vanuit `mijn-app`. Eerste prompt:
 
 > Lees PROJECT_SETUP.md en AGENTS.md en houd je aan deze stack, structuur, naamgeving en veiligheidsregels in alles wat je doet. Draai `npx tetra intake`, laat me zien wat Tetra kan, en accepteer daarna met `npx tetra intake --accept`.
@@ -403,10 +403,10 @@ npx supabase db reset   # alleen na een nieuwe migratie of eigen seed: database 
 ```
 
 - Gebruik `npm run dev:local`. Het gewone `npm run dev` haalt variabelen uit Doppler en werkt alleen als je Doppler hebt ingesteld.
-- Standaardpoorten: backend `3000`, frontend `3001`, MCP-backend `3002`. Is een poort bezet, dan kiest `create-tetra` zelf een vrije; gebruik de URL die de installer toont. Zelf instellen? Zet `PORT`, `FRONTEND_PORT` en `NEXT_PUBLIC_API_URL`.
+- Standaardpoorten: backend `3000`, frontend `3001`, MCP-backend `3002`. Is een poort bezet bij de eerste start via `create-tetra`, dan kiest die zelf een vrije; gebruik de URL die de installer toont. Een latere `npm run dev:local` wisselt niet van poort. Zelf instellen? Zet `PORT`, `FRONTEND_PORT` en `NEXT_PUBLIC_API_URL`.
 - De scaffold levert een **voorbeeldmodule** mee: `manifests/example.json`, de route `/examples` en de seed-gebruiker **`dev@example.com` / `password123`** (alleen lokaal, nooit in productie).
-- Verwijder de voorbeeldmodule in één keer, niet alleen het manifest: laat Claude `manifests/example.json`, `backend/src/modules/example/`, `frontend/app/(app)/examples/` en de voorbeeldrijen in `supabase/seed.sql` samen weghalen. Haal je alleen `example.json` weg, dan start de backend niet meer.
-- `dev@example.com` staat alleen in `supabase/seed.sql`. Die gebruiker verdwijnt pas als je de seed vervangt door je eigen gebruikers (of voeg er een toe met `npm run user:add`); log daarna in met de gebruiker die daar staat.
+- Verwijder de voorbeeldmodule in één keer, niet alleen het manifest: laat Claude `manifests/example.json`, `backend/src/modules/example/`, `frontend/app/(app)/examples/` en de voorbeeldrijen in `supabase/seed.sql`, plus alle verwijzingen ernaar (o.a. de imports in `backend/src/index.ts`, `frontend/lib/`, de tests en de navigatie), samen weghalen. Haal je alleen `example.json` weg, dan kan de backend niet meer starten.
+- `dev@example.com` staat alleen in `supabase/seed.sql`. Die gebruiker verdwijnt pas als je de seed vervangt door je eigen gebruikers; log daarna in met de gebruiker die daar staat. Nieuwe gebruikers maak je in je eigen `seed.sql`; een bestaande gebruiker koppel je als medewerker met `tetra db run --scope backend -- npm run user:add -- --email <e-mail> --role member`.
 - Open in de fresh scaffold `http://localhost:3001/examples`; daarna open je de route uit je eigen manifest (bijvoorbeeld `/klanten`).
 - `npm run dev:local` weigert te starten als hij een database buiten je eigen laptop ziet. Dat is expres: zo test je nooit per ongeluk tegen productie.
 
