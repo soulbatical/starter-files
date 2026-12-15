@@ -162,7 +162,7 @@ Dit is de gate die in een gewoon project niet bestaat, en hier het meeste opleve
 - [ ] **Indexen** op velden waarop gefilterd of gesorteerd wordt.
 - [ ] **Open vragen** staan als `needsDecision` in het manifest, niet als gok in de code.
 - [ ] **Migratie is een nieuwe, vooruit-migratie** (gegenereerd met `tetra manifest migration … --write` of met de hand voor riskante wijzigingen). Een al-gedraaide migratie aangepast → 🔴.
-- [ ] Riskante wijzigingen (hernoemen, verwijderen, type wijzigen) zijn met de hand geschreven en **lokaal getest** met `supabase db reset`.
+- [ ] Riskante wijzigingen (hernoemen, verwijderen, type wijzigen) zijn met de hand geschreven en **lokaal getest** met `npx supabase db reset`.
 
 ---
 

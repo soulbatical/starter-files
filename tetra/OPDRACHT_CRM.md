@@ -22,8 +22,8 @@ Meer mag, maar pas als dit werkt en live staat.
 **Werkproces 1 — van idee naar bouwtaken** (`PROJECT_SETUP.md`, Deel 3):
 
 1. **Idee scherp** — voor wie, wat minimaal, welk type app?
-2. **Nieuw Tetra-project + PROJECT_SETUP.md meegeven** — in een lege map: `npx create-tetra mijn-app` (de licentie-mail bevestig je zelf). Zet daarna `PROJECT_SETUP.md`, `CODE_REVIEW.md` en dit bestand in `mijn-app/`, open `mijn-app` in de app en laat Claude PROJECT_SETUP.md lezen.
-3. **PRD maken** in `docs/PRD.md` — laat Claude je interviewen (en `docs/plan.md` van Tetra daarin samenvoegen). Laat Claude ook de Tetra-inventaris maken: welke modules (bijvoorbeeld `tetra-crm`, `tetra-pipeline`, `tetra-tasks`) doen dit al?
+2. **Nieuw Tetra-project + PROJECT_SETUP.md meegeven** — in een lege map: `npx create-tetra mijn-app` (de goedkeuring in de browser doe je zelf; daarna start de app vanzelf). Zet daarna `PROJECT_SETUP.md`, `CODE_REVIEW.md` en dit bestand in `mijn-app/`, open `mijn-app` in de app en laat Claude PROJECT_SETUP.md lezen.
+3. **PRD maken** in `docs/PRD.md` — laat Claude je interviewen (Tetra heeft dat bestand al klaargezet). Laat Claude ook de Tetra-inventaris maken: welke modules (bijvoorbeeld `tetra-crm`, `tetra-pipeline`, `tetra-tasks`) doen dit al?
 4. **Design** in Claude Design (<https://claude.com/design>).
 5. **Design importeren** in de repo.
 6. **PRD bijwerken** met de mapping-tabel: scherm → data → manifest of eigen code → Tetra-module.
