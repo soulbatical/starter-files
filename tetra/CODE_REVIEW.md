@@ -43,7 +43,7 @@ git switch <branch-van-de-taak>
 git diff main...HEAD
 ```
 
-Review die diff met dit document. Schrijf je verdict als `docs/reviews/<branch>.md`, met datum, base/head-SHA en per bevinding bestand/regel. Dat bestand is de zichtbare review; een akkoord in de chat telt niet. De bouwer verwerkt het bestand en draait daarna de gates opnieuw. Zie `PROJECT_SETUP.md` §13 voor de volledige volgorde.
+Review die diff met dit document. Schrijf je verdict als `docs/reviews/<branch>.md` (vervang `/` in de branchnaam door `-`), met datum, base/head-SHA en per bevinding bestand/regel. Dat bestand is de zichtbare review; een akkoord in de chat telt niet. De bouwer verwerkt het bestand en draait daarna de gates opnieuw. Zie `PROJECT_SETUP.md` §13 voor de volledige volgorde.
 
 Controleer meteen:
 - Komt de PR van een **eigen branch** voor deze taak en staat hij open tegen **`main`**?

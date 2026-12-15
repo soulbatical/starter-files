@@ -10,7 +10,7 @@ Kies zelf een bedrijf dat je kent (de bloemenwinkel van je oom, een schilder, ee
 
 ## Wat de app minimaal kan
 
-1. Inloggen, met twee rollen: **eigenaar** (Tetra-rol `owner`, mag alles) en **medewerker** (Tetra-rol `member`, mag klanten en klussen zien en bijwerken, niet verwijderen). De scaffold-seed heeft één voorbeeldgebruiker (`dev@example.com`) bij de voorbeeldmodule; die verdwijnt zodra je je eigen manifests en `supabase/seed.sql` gebruikt. Laat Claude je eigen seed maken met een eigenaar én een medewerker in `supabase/seed.sql`, en log daarna met die gebruikers in.
+1. Inloggen, met twee rollen: **eigenaar** (Tetra-rol `owner`, mag alles) en **medewerker** (Tetra-rol `member`, mag klanten en klussen zien en bijwerken, niet verwijderen). De scaffold-seed heeft één voorbeeldgebruiker (`dev@example.com`) bij de voorbeeldmodule; die verdwijnt pas als je `supabase/seed.sql` vervangt. Laat Claude je eigen seed maken met een eigenaar én een medewerker in `supabase/seed.sql`, en log daarna met die gebruikers in.
 2. **Klanten** bijhouden: naam, contactgegevens, notities.
 3. **Offertes of klussen** per klant, met een status (bijvoorbeeld: nieuw → offerte → gepland → klaar).
 4. Een overzicht waarin je kunt **zoeken en filteren**.

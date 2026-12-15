@@ -32,13 +32,14 @@ Je bouwt **nooit** zelf een Express-server vanaf nul. Je laat Tetra het project 
 
 **Let op de volgorde — `create-tetra` wil een (bijna) lege map:**
 
-1. Maak een lege map (bijvoorbeeld `projecten`) en open die in de Claude Code app. Zet de starter files hier nog **niet** in. (`README.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/` en `.git` mogen er al staan; andere bestanden niet.)
+1. Maak een lege map (bijvoorbeeld `projecten`) en open die in de Claude Code app. Zet de starter files hier nog **niet** in. De map `mijn-app` die Tetra aanmaakt, mag nog niet bestaan, of mag alleen `README.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.git` en `.gitignore` bevatten.
 2. Geef deze prompt:
 
-> Maak een nieuw Tetra-project met `npx create-tetra mijn-app`. Controleer eerst of Node 24 en Docker Desktop draaien. De goedkeuring in de browser doe ik zelf.
+> Maak een nieuw Tetra-project met `npx create-tetra mijn-app`. Controleer eerst of Node 24 geïnstalleerd is en Docker Desktop draait. Start het commando als achtergrondproces: het blijft draaien zolang de app draait. De goedkeuring in de browser doe ik zelf.
 
-   Liever zonder terminal? Download het installatiepakket van <https://github.com/soulbatical/create-tetra/releases/latest> en open `Install Tetra.command` (Mac) of voer het in Bash uit (Linux). Daar zitten Node en npm al in.
-3. Zet daarna de starter files (`PROJECT_SETUP.md`, `CODE_REVIEW.md`, en eventueel `OPDRACHT_CRM.md`) in de nieuwe map `mijn-app/`.
+   Liever zonder terminal? Download het installatiepakket van <https://github.com/soulbatical/create-tetra/releases/latest> en open `Install Tetra.command` (Mac) of voer het in Bash uit (Linux). Daar zitten Node en npm al in; voor de lokale app heb je wel Docker nodig.
+   Het commando stopt niet vanzelf: na de installatie blijft het de app draaien (stoppen met Ctrl-C, later opnieuw starten met `npm run dev:local`). Wachten op jouw goedkeuring kan lang duren; Claude moet het commando dan niet afbreken.
+3. Zodra de app in je browser open staat: zet de starter files (`PROJECT_SETUP.md`, `CODE_REVIEW.md`, en eventueel `OPDRACHT_CRM.md`) in de nieuwe map `mijn-app/`.
 4. Open de map **`mijn-app`** in de Claude Code app en start daar een nieuw gesprek. Vanaf nu werk je altijd vanuit `mijn-app`. Eerste prompt:
 
 > Lees PROJECT_SETUP.md en AGENTS.md en houd je aan deze stack, structuur, naamgeving en veiligheidsregels in alles wat je doet. Draai `npx tetra intake`, laat me zien wat Tetra kan, en accepteer daarna met `npx tetra intake --accept`.
@@ -49,7 +50,7 @@ Wat Claude daarbij uitvoert:
 node --version                        # moet v24 of hoger zijn (niet nodig met het installatiepakket)
 docker info                           # Docker moet draaien voor de lokale app
 npx create-tetra mijn-app             # goedkeuring, installatie, lokale app starten
-# afgebroken? vanuit mijn-app:  npx create-tetra --resume .
+# afgebroken ná de goedkeuring? vanuit mijn-app:  npx create-tetra --resume .
 # ...daarna, vanuit mijn-app:
 npx tetra intake                      # laat zien wat Tetra kan; daarna: npx tetra intake --accept
 ```
@@ -58,16 +59,17 @@ Wat er gebeurt — en wat **jij** doet:
 
 1. De installer toont een bevestigingscode en opent een pagina op tetrasaas.com.
 2. **Jij** controleert daar organisatie, licentie, project en of de code dezelfde is als in de terminal, en klikt op goedkeuren (of weigeren). Er komt geen mail. (Laat dit niet door de AI doen.)
-3. Tetra zet je eigen leestoken voor de pakketten in je **npm-gebruikersconfiguratie** (meestal `~/.npmrc`, niet in het project). In het project komen een `.npmrc` met alleen het registry-adres (zonder token, die mag in git), `ci/npmrc` voor de bouwservers en een `.env` met je licentiesleutel en `NPM_TOKEN` (`.env` wordt door git genegeerd).
+3. Tetra zet je eigen leestoken voor de pakketten in je **npm-gebruikersconfiguratie** (meestal `~/.npmrc`, niet in het project). In het project komen een `.npmrc` met alleen het registry-adres (zonder token; dit bestand mag in git), `ci/npmrc` voor de bouwservers en een `.env` met je licentiesleutel en `NPM_TOKEN` (`.env` wordt door git genegeerd).
 4. Daarna zet Tetra het project neer met `CLAUDE.md`, `AGENTS.md` en de Tetra-documentatie, installeert alles, start de lokale database en de app, en opent de app in je browser.
 
 Je hoeft dus niets met tokens of registries te doen. Doe dat ook niet: een token dat in je project belandt, belandt in git.
 
 - **Geen Docker?** Gebruik `npx create-tetra mijn-app --prepare-only`. Dan krijg je de code en kun je tests draaien, maar start er geen lokale app.
-- **Afgebroken** (netwerk, Docker niet gestart)? Ga naar de map `mijn-app` en draai `npx create-tetra --resume .`. De goedkeuring en de lokale database worden hergebruikt.
+- **Docker niet gestart?** Dan stopt de installer al vóór de goedkeuring. Start Docker Desktop en draai `npx create-tetra mijn-app` opnieuw.
+- **Afgebroken ná de goedkeuring** (netwerk, laptop dicht)? Ga naar de map `mijn-app` en draai `npx create-tetra --resume .`. Je registrytoegang en de lokale database worden hergebruikt.
 - **Geen browser openen?** Voeg `--no-browser` toe. De links verschijnen dan in de terminal.
 
-**`docs/PRD.md` staat al klaar.** `create-tetra` zet een lege `docs/PRD.md` neer met een statusblok bovenaan. Daar komt in werkproces 1, stap 3 je plan in. (Oudere Tetra-versies zetten een `docs/plan.md` neer; staat die er nog, laat Claude de inhoud dan in `docs/PRD.md` overnemen en `docs/plan.md` verwijderen.)
+**`docs/PRD.md` staat al klaar.** `create-tetra` zet een PRD-sjabloon in `docs/PRD.md` neer (Engelstalig, met een statusblok bovenaan). Daar komt in werkproces 1, stap 3 je plan in. (Oudere Tetra-versies zetten een `docs/plan.md` neer; staat die er nog, laat Claude de inhoud dan in `docs/PRD.md` overnemen en `docs/plan.md` verwijderen.)
 
 `create-tetra` zet ook meteen de **agent-scaffolding** neer: aanvullingen in `AGENTS.md`/`CLAUDE.md`, Claude Code-hooks en twee skills in `.claude/`. Check: staat de map `.claude/skills/tetra-install/` in je project? Dan is alles in orde. Ontbreekt hij, laat Claude dan `bash tetra/apply-project-scaffolding.sh mijn-app` draaien vanuit de map waar je de starter files hebt uitgepakt (het script overschrijft niets en is veilig om twee keer te draaien).
 
@@ -401,9 +403,10 @@ npx supabase db reset   # alleen na een nieuwe migratie of eigen seed: database 
 ```
 
 - Gebruik `npm run dev:local`. Het gewone `npm run dev` haalt variabelen uit Doppler en werkt alleen als je Doppler hebt ingesteld.
-- Vaste poorten: backend `3000`, frontend `3001`, MCP-backend `3002`. Anders nodig? Zet `PORT`, `FRONTEND_PORT` en `NEXT_PUBLIC_API_URL`.
+- Standaardpoorten: backend `3000`, frontend `3001`, MCP-backend `3002`. Is een poort bezet, dan kiest `create-tetra` zelf een vrije; gebruik de URL die de installer toont. Zelf instellen? Zet `PORT`, `FRONTEND_PORT` en `NEXT_PUBLIC_API_URL`.
 - De scaffold levert een **voorbeeldmodule** mee: `manifests/example.json`, de route `/examples` en de seed-gebruiker **`dev@example.com` / `password123`** (alleen lokaal, nooit in productie).
-- Zodra je die voorbeeldmodule vervangt door je eerste eigen manifest (of `example.json` uit je manifestmap haalt) en je eigen `supabase/seed.sql` gebruikt, bestaan `/examples` en `dev@example.com` niet meer. De bron is dan jouw `manifests/` en jouw `supabase/seed.sql`; log in met de gebruiker die daar staat.
+- Verwijder de voorbeeldmodule in één keer, niet alleen het manifest: laat Claude `manifests/example.json`, `backend/src/modules/example/`, `frontend/app/(app)/examples/` en de voorbeeldrijen in `supabase/seed.sql` samen weghalen. Haal je alleen `example.json` weg, dan start de backend niet meer.
+- `dev@example.com` staat alleen in `supabase/seed.sql`. Die gebruiker verdwijnt pas als je de seed vervangt door je eigen gebruikers (of voeg er een toe met `npm run user:add`); log daarna in met de gebruiker die daar staat.
 - Open in de fresh scaffold `http://localhost:3001/examples`; daarna open je de route uit je eigen manifest (bijvoorbeeld `/klanten`).
 - `npm run dev:local` weigert te starten als hij een database buiten je eigen laptop ziet. Dat is expres: zo test je nooit per ongeluk tegen productie.
 
@@ -421,7 +424,7 @@ npx supabase db reset   # alleen na een nieuwe migratie of eigen seed: database 
   1. Werk nog steeds op een eigen branch per taak (`feat/<korte-naam>` of `fix/<korte-naam>`).
   2. Draai de quality gates uit §17 op die branch.
   3. Laat een **nieuwe sessie/context** (nieuw gesprek of `/clear`) `git diff main...HEAD` beoordelen met `CODE_REVIEW.md`. Een review in dezelfde sessie telt niet.
-  4. Schrijf het verdict met de findings naar `docs/reviews/<branch>.md`, met datum, base/head-SHA en per bevinding bestand/regel.
+  4. Schrijf het verdict met de findings naar `docs/reviews/<branch>.md` (vervang `/` in de branchnaam door `-`), met datum, base/head-SHA en per bevinding bestand/regel.
   5. Verwerk de findings, draai de gates opnieuw en merge pas daarna lokaal naar `main`.
   Dat reviewbestand is dan de zichtbare review; een losse "ziet er goed uit" in de chat telt niet.
 - Merge naar `main` → Netlify en Railway deployen automatisch. Geen eigen deploy-scripts of GitHub Actions voor deploys.
@@ -603,7 +606,7 @@ Voor je iets bouwt: wat maak je, **voor wie**, wat moet het **minimaal** kunnen 
 
 Bij Tetra laat je éérst de fundering neerzetten en geef je daarna dit bestand mee — precies in deze volgorde (details in §2):
 
-1. Open een **lege** map in de Claude Code app. **Prompt:** *"Maak een nieuw Tetra-project met `npx create-tetra mijn-app`."* De goedkeuring in de browser doe je zelf; daarna start de app vanzelf.
+1. Open een **lege** map in de Claude Code app. **Prompt:** *"Maak een nieuw Tetra-project met `npx create-tetra mijn-app`."* De goedkeuring in de browser doe je zelf; daarna start de app vanzelf en blijft het commando draaien zolang de app draait.
 2. Zet `PROJECT_SETUP.md` en `CODE_REVIEW.md` in de nieuwe map `mijn-app/`.
 3. Open **`mijn-app`** in de app, start een nieuw gesprek en geef:
 
