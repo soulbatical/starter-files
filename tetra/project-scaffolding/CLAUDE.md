@@ -8,6 +8,8 @@ soulbatical/starter-files voor onboarding-cursisten. Staat er hierboven nog
 tekst (vóór de `---`): dat is wat create-tetra zelf gegenereerd heeft, en die
 blijft gelden.
 
+@AGENTS.md
+
 Zie `AGENTS.md` in je projectmap — dat bestand is de bron voor elke
 AI-assistent die aan dit project werkt, Claude Code inclusief. Lees het eerst.
 

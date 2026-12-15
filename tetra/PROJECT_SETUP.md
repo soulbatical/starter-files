@@ -8,7 +8,7 @@ Dit document is de Tetra-tegenhanger van `standaard/PROJECT_SETUP.md`. De method
 
 **Zo gebruik je dit document.** Je werkt in de **Claude Code app**: open je projectmap in de app en geef Claude opdrachten in gewone taal. De commando's in dit document zijn bedoeld voor Claude — hij voert ze uit, jij hoeft ze niet zelf te typen. Waar jij iets moet doen (een link openen, iets testen in de browser) staat dat er expliciet bij. Het werkproces zelf, met de prompts per stap, staat in **Deel 3**.
 
-> **Voor de AI-assistent:** voer de commando's uit dit document zelf uit en leg de cursist in gewone taal uit wat je doet. Laat de cursist alleen zelf handelen waar dat expliciet staat (licentie-mail bevestigen, accounts aanmaken, zelf testen).
+> **Voor de AI-assistent:** voer de commando's uit dit document zelf uit en leg de cursist in gewone taal uit wat je doet. Laat de cursist alleen zelf handelen waar dat expliciet staat (de goedkeuring op tetrasaas.com, accounts aanmaken, zelf testen).
 
 ---
 
@@ -21,7 +21,7 @@ Dit document is de Tetra-tegenhanger van `standaard/PROJECT_SETUP.md`. De method
 - **Features:** manifests in `manifests/*.json`, gecompileerd met de `tetra` CLI
 - **Hosting:** Netlify (frontend) + Railway (backend, account via <https://railway.com?referralCode=vca>) + Supabase Cloud
 - **Node:** versie **24** of hoger (verplicht)
-- **Versiebeheer:** Git + GitHub. `main` = live; elke bouwtaak krijgt een eigen branch + pull request (Claude regelt dat voor je, zie §13)
+- **Versiebeheer:** Git + GitHub. `main` = live; elke bouwtaak krijgt een eigen branch + pull request (Claude regelt dat voor je, zie §13). Zonder GitHub-remote: eigen branch + reviewbestand, volgens de minimale vervanging in §13.
 - **Werkplek:** de Claude Code app, met de plugins Context7, Supabase en GitHub (in de app: **+ → Add plugins**)
 
 ---
@@ -32,12 +32,14 @@ Je bouwt **nooit** zelf een Express-server vanaf nul. Je laat Tetra het project 
 
 **Let op de volgorde — `create-tetra` wil een (bijna) lege map:**
 
-1. Maak een lege map (bijvoorbeeld `projecten`) en open die in de Claude Code app. Zet de starter files hier nog **niet** in.
+1. Maak een lege map (bijvoorbeeld `projecten`) en open die in de Claude Code app. Zet de starter files hier nog **niet** in. De map `mijn-app` die Tetra aanmaakt, mag nog niet bestaan, of mag alleen `README.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.git` en `.gitignore` bevatten.
 2. Geef deze prompt:
 
-> Controleer dat Node 24 geïnstalleerd is en maak dan een nieuw Tetra-project met `npx create-tetra mijn-app`.
+> Maak een nieuw Tetra-project met `npx create-tetra mijn-app`. Controleer eerst of Node 24 geïnstalleerd is en Docker Desktop draait. Start het commando als achtergrondproces: het blijft draaien zolang de app draait. De goedkeuring in de browser doe ik zelf.
 
-3. Zet daarna de starter files (`PROJECT_SETUP.md`, `CODE_REVIEW.md`, en eventueel `OPDRACHT_CRM.md`) in de nieuwe map `mijn-app/`.
+   Liever zonder terminal? Download het installatiepakket van <https://github.com/soulbatical/create-tetra/releases/latest> en open `Install Tetra.command` (Mac) of voer het in Bash uit (Linux). Daar zitten Node en npm al in; voor de lokale app heb je wel Docker nodig.
+   Het commando stopt niet vanzelf: na de installatie blijft het de app draaien (stoppen met Ctrl-C, later opnieuw starten met `npm run dev:local`). Wachten op jouw goedkeuring kan lang duren; Claude moet het commando dan niet afbreken.
+3. Zodra de app in je browser openstaat: zet de starter files (`PROJECT_SETUP.md`, `CODE_REVIEW.md`, en eventueel `OPDRACHT_CRM.md`) in de nieuwe map `mijn-app/`.
 4. Open de map **`mijn-app`** in de Claude Code app en start daar een nieuw gesprek. Vanaf nu werk je altijd vanuit `mijn-app`. Eerste prompt:
 
 > Lees PROJECT_SETUP.md en AGENTS.md en houd je aan deze stack, structuur, naamgeving en veiligheidsregels in alles wat je doet. Draai `npx tetra intake`, laat me zien wat Tetra kan, en accepteer daarna met `npx tetra intake --accept`.
@@ -45,21 +47,29 @@ Je bouwt **nooit** zelf een Express-server vanaf nul. Je laat Tetra het project 
 Wat Claude daarbij uitvoert:
 
 ```bash
-node --version            # moet v24 of hoger zijn
-npx create-tetra mijn-app
+node --version                        # moet v24 of hoger zijn (niet nodig met het installatiepakket)
+docker info                           # Docker moet draaien voor de lokale app
+npx create-tetra mijn-app             # goedkeuring, installatie, lokale app starten
+# afgebroken ná de goedkeuring? vanuit mijn-app:  npx create-tetra --resume .
 # ...daarna, vanuit mijn-app:
-npx tetra intake          # laat zien wat Tetra kan; daarna: npx tetra intake --accept
+npx tetra intake                      # laat zien wat Tetra kan; daarna: npx tetra intake --accept
 ```
 
 Wat er gebeurt — en wat **jij** doet:
 
-1. Je krijgt een korte bevestigingscode en er opent een pagina op tetrasaas.com met dezelfde code.
-2. **Jij** vult je e-mailadres in en klikt op de link in de mail. Daarmee is de licentie aan jou gekoppeld. (Laat dit niet door de AI doen.)
-3. Tetra zet een leestoken voor de pakketten in je **persoonlijke** `~/.npmrc` (niet in het project), zet je licentiesleutel in `.env` (die al genegeerd wordt door git), maakt het project aan en installeert alles.
+1. De installer toont een bevestigingscode en opent een pagina op tetrasaas.com.
+2. **Jij** controleert daar organisatie, licentie, project en of de code dezelfde is als in de terminal, en klikt op goedkeuren (of weigeren). Er komt geen mail. (Laat dit niet door de AI doen.)
+3. Tetra zet je eigen leestoken voor de pakketten in je **npm-gebruikersconfiguratie** (meestal `~/.npmrc`, niet in het project). In het project komen een `.npmrc` met alleen het registry-adres (zonder token; dit bestand mag in git), `ci/npmrc` voor de bouwservers en een `.env` met je licentiesleutel en `NPM_TOKEN` (`.env` wordt door git genegeerd).
+4. Daarna zet Tetra het project neer met `CLAUDE.md`, `AGENTS.md` en de Tetra-documentatie, installeert alles, start de lokale database en de app, en opent de app in je browser.
 
 Je hoeft dus niets met tokens of registries te doen. Doe dat ook niet: een token dat in je project belandt, belandt in git.
 
-**`docs/plan.md` wordt `docs/PRD.md`.** `create-tetra` zet zelf een `docs/plan.md` neer. In de cursus heet je plan `docs/PRD.md`. Laat Claude in werkproces 1, stap 3 de inhoud van `docs/plan.md` overnemen in `docs/PRD.md`, `docs/plan.md` verwijderen en de verwijzingen in `CLAUDE.md` en `AGENTS.md` aanpassen naar `docs/PRD.md`. Zo heeft Claude één plan, niet twee.
+- **Geen Docker?** Gebruik `npx create-tetra mijn-app --prepare-only`. Dan krijg je de code en kun je tests draaien, maar start er geen lokale app.
+- **Docker niet gestart?** Dan stopt de installer al vóór de goedkeuring. Start Docker Desktop en draai `npx create-tetra mijn-app` opnieuw.
+- **Afgebroken ná de goedkeuring** (netwerk, laptop dicht)? Ga naar de map `mijn-app` en draai `npx create-tetra --resume .`. Je registrytoegang en de lokale database worden hergebruikt.
+- **Geen browser openen?** Voeg `--no-browser` toe. De links verschijnen dan in de terminal.
+
+**`docs/PRD.md` staat al klaar.** `create-tetra` zet een PRD-sjabloon in `docs/PRD.md` neer (Engelstalig, met een statusblok bovenaan). Daar komt in werkproces 1, stap 3 je plan in. (Oudere Tetra-versies zetten een `docs/plan.md` neer; staat die er nog, laat Claude de inhoud dan in `docs/PRD.md` overnemen en `docs/plan.md` verwijderen.)
 
 `create-tetra` zet ook meteen de **agent-scaffolding** neer: aanvullingen in `AGENTS.md`/`CLAUDE.md`, Claude Code-hooks en twee skills in `.claude/`. Check: staat de map `.claude/skills/tetra-install/` in je project? Dan is alles in orde. Ontbreekt hij, laat Claude dan `bash tetra/apply-project-scaffolding.sh mijn-app` draaien vanuit de map waar je de starter files hebt uitgepakt (het script overschrijft niets en is veilig om twee keer te draaien).
 
@@ -99,12 +109,11 @@ mijn-app/
 ├── supabase/
 │   ├── config.toml                 lokale poorten van jouw database
 │   ├── migrations/                 SQL (timestamp-prefix), alleen vooruit
-│   └── seed.sql                    testdata + testgebruiker
+│   └── seed.sql                    testdata + gebruiker(s) voor lokaal inloggen
 ├── testing/contracts/              welke tests welke code afdekken
 ├── docs/
 │   ├── README.md                   wat doet dit product, voor wie
-│   ├── plan.md                     door create-tetra neergezet → wordt docs/PRD.md (zie §2)
-│   ├── PRD.md                      je PRD + levend statusblok (maak je in Deel 3)
+│   ├── PRD.md                      je PRD + levend statusblok (door create-tetra neergezet, vul je in Deel 3)
 │   ├── Security.md                 je beveiligingsafspraken: user- vs admin-route (Deel 3)
 │   └── tetra/                      meegeleverde Tetra-handleidingen (npm run docs:sync)
 ├── ci/npmrc                        registry-instelling voor de bouwservers — mee committen
@@ -380,22 +389,25 @@ Geen `try/catch` overal, geen stille `catch (e) {}`.
 
 **Windows?** De scripts van Tetra zijn bash-scripts. Gebruik op Windows **WSL2** (Ubuntu): kies in de Claude Code app de WSL-omgeving en open je projectmap daarin; in gewone cmd/PowerShell werkt `npm run dev:local` niet. Zet in Docker Desktop de WSL-integratie aan (Settings → Resources → WSL integration).
 
-Tetra draait tijdens het bouwen een **database op je eigen laptop**. Daarvoor moet **Docker Desktop** geïnstalleerd zijn en draaien (eenmalig: <https://www.docker.com/products/docker-desktop/>). De Supabase CLI installeert Claude voor je als die ontbreekt (op de Mac met `brew install supabase/tap/supabase`).
+Tetra draait tijdens het bouwen een **database op je eigen laptop**. Daarvoor moet **Docker Desktop** geïnstalleerd zijn en draaien (eenmalig: <https://www.docker.com/products/docker-desktop/>). De Supabase CLI zit al in het project (`npx supabase`); je hoeft hem niet apart te installeren.
+
+Direct na `create-tetra` draait je app al: de installer start de lokale database en de app en opent hem in je browser. Later (na een herstart van je laptop) start je hem opnieuw:
 
 **Prompt aan Claude:** *"Start de lokale database en de test server (backend + frontend), zodat ik de app in mijn browser kan bekijken."*
 
 Wat Claude daarbij uitvoert:
 
 ```bash
-supabase start          # lokale database (Docker moet draaien)
-supabase db reset       # migraties + seed (testgebruiker)
-npm run dev:local       # compileert manifests en start backend + frontend
+npm run dev:local       # start zo nodig de lokale database (Docker moet draaien), compileert manifests en start backend + frontend
+npx supabase db reset   # alleen na een nieuwe migratie of eigen seed: database opnieuw opbouwen
 ```
 
 - Gebruik `npm run dev:local`. Het gewone `npm run dev` haalt variabelen uit Doppler en werkt alleen als je Doppler hebt ingesteld.
-- Vaste poorten: backend `3000`, frontend `3001`, MCP-backend `3002`. Anders nodig? Zet `PORT`, `FRONTEND_PORT` en `NEXT_PUBLIC_API_URL`.
-- Inloggen met de testgebruiker uit `supabase/seed.sql`: **`dev@example.com` / `password123`** — alleen lokaal, nooit in productie.
-- Open `http://localhost:3001/examples`: dat is een echt CRUD-scherm uit `manifests/example.json`, met login en RLS. Geen nepdata.
+- Standaardpoorten: backend `3000`, frontend `3001`, MCP-backend `3002`. Is een poort bezet bij de eerste start via `create-tetra`, dan kiest die zelf een vrije; gebruik de URL die de installer toont. Een latere `npm run dev:local` wisselt niet van poort. Zelf instellen? Zet `PORT`, `FRONTEND_PORT` en `NEXT_PUBLIC_API_URL`.
+- De scaffold levert een **voorbeeldmodule** mee: `manifests/example.json`, de route `/examples` en de seed-gebruiker **`dev@example.com` / `password123`** (alleen lokaal, nooit in productie).
+- Verwijder de voorbeeldmodule in één keer, niet alleen het manifest: laat Claude `manifests/example.json`, `backend/src/modules/example/`, `frontend/app/(app)/examples/` en de voorbeeldrijen in `supabase/seed.sql`, plus alle verwijzingen ernaar (o.a. de imports in `backend/src/index.ts`, `frontend/lib/`, de tests en de navigatie), samen weghalen. Haal je alleen `example.json` weg, dan kan de backend niet meer starten.
+- `dev@example.com` staat alleen in `supabase/seed.sql`. Die gebruiker verdwijnt pas als je de seed vervangt door je eigen gebruikers; log daarna in met de gebruiker die daar staat. Nieuwe gebruikers maak je in je eigen `seed.sql`; een bestaande gebruiker koppel je als medewerker met `tetra db run --scope backend -- npm run user:add -- --email <e-mail> --role member`.
+- Open in de fresh scaffold `http://localhost:3001/examples`; daarna open je de route uit je eigen manifest (bijvoorbeeld `/klanten`).
 - `npm run dev:local` weigert te starten als hij een database buiten je eigen laptop ziet. Dat is expres: zo test je nooit per ongeluk tegen productie.
 
 ---
@@ -408,8 +420,15 @@ npm run dev:local       # compileert manifests en start backend + frontend
 - Eén concern per PR.
 - **Samenhangende UI = één integratie-PR**, geen losse parallelle PR's die dezelfde bestanden raken.
 - **Een review die niet zichtbaar op de PR staat, telt niet.** Zie `CODE_REVIEW.md`.
+- **Geen GitHub-remote of geen tweede gesprek?** In een geautomatiseerde omgeving kan er geen PR en geen aparte reviewer-sessie zijn. Minimale vervanging, in deze volgorde:
+  1. Werk nog steeds op een eigen branch per taak (`feat/<korte-naam>` of `fix/<korte-naam>`).
+  2. Draai de quality gates uit §17 op die branch.
+  3. Laat een **nieuwe sessie/context** (nieuw gesprek of `/clear`) `git diff main...HEAD` beoordelen met `CODE_REVIEW.md`. Een review in dezelfde sessie telt niet.
+  4. Schrijf het verdict met de findings naar `docs/reviews/<branch>.md` (vervang `/` in de branchnaam door `-`), met datum, base/head-SHA en per bevinding bestand/regel.
+  5. Verwerk de findings, draai de gates opnieuw en merge pas daarna lokaal naar `main`.
+  Dat reviewbestand is dan de zichtbare review; een losse "ziet er goed uit" in de chat telt niet.
 - Merge naar `main` → Netlify en Railway deployen automatisch. Geen eigen deploy-scripts of GitHub Actions voor deploys.
-- Migraties lokaal testen met `supabase db reset` voordat ze naar productie gaan.
+- Migraties lokaal testen met `npx supabase db reset` voordat ze naar productie gaan.
 
 ---
 
@@ -464,19 +483,33 @@ npm run typecheck
 | **Rechten / RLS** | kan gebruiker A de data van organisatie B zien? | inloggen als twee gebruikers en vergelijken |
 | **Browser-e2e** | de hele flow door de echte UI (Playwright) | inloggen → klant aanmaken → herladen → klant staat er nog |
 
-Voorbeeld van een rechtentest (backend) — een API-test praat met de draaiende backend, dus start eerst `npm run dev:local`:
+`npm test` is hermetisch: het start geen database en geen dev-server. Een test die de lokale stack wél nodig heeft, slaat zichzelf over als die stack er niet is. Zo blijft `npm test` overal groen, ook op een machine zonder Docker.
+
+Gebruik daarvoor één vaste env-var, in dit voorbeeld `TETRA_API_URL`:
 
 ```ts
 // backend/tests/projects-access.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-const API = 'http://localhost:3000';
+// Alleen gezet als je de lokale stack bewust hebt gestart.
+const API = process.env.TETRA_API_URL;
 
-test('weigert zonder login', async () => {
-  const res = await fetch(`${API}/api/projects`);
-  assert.equal(res.status, 401);
-});
+test(
+  'weigert zonder login',
+  { skip: API ? false : 'start npm run dev:local en zet TETRA_API_URL=http://localhost:3000' },
+  async () => {
+    const res = await fetch(`${API}/api/projects`);
+    assert.equal(res.status, 401);
+  },
+);
+```
+
+Draai je de integratietests bewust tegen de lokale stack, dan zet je die var expliciet:
+
+```bash
+npm run dev:local
+TETRA_API_URL=http://localhost:3000 npm test --workspace backend
 ```
 
 **Vuistregel:** veel unit-tests, een handvol API- en rechtentests, 3-5 cruciale browser-e2e's.
@@ -530,7 +563,7 @@ Een feature is **af** als:
 1. Het manifest (of de eigen code) werkt lokaal: frontend + backend + database.
 2. Er zijn tests op de juiste lagen, inclusief minstens één rechtentest bij een nieuwe tabel.
 3. Alle quality gates uit §17 zijn groen.
-4. De PR is gereviewd **en die review staat zichtbaar op de PR**.
+4. De PR is gereviewd **en die review staat zichtbaar op de PR**. Zonder GitHub-remote geldt het reviewbestand uit §13 (`docs/reviews/<branch>.md`).
 5. `docs/` is bijgewerkt: welke manifests voeden welke schermen, welke eigen code staat ernaast en waarom.
 6. **Je hebt het zelf getest** in de browser (werkproces 2, stap 8).
 7. Het is **gemerged naar `main`**.
@@ -573,7 +606,7 @@ Voor je iets bouwt: wat maak je, **voor wie**, wat moet het **minimaal** kunnen 
 
 Bij Tetra laat je éérst de fundering neerzetten en geef je daarna dit bestand mee — precies in deze volgorde (details in §2):
 
-1. Open een **lege** map in de Claude Code app. **Prompt:** *"Maak een nieuw Tetra-project met `npx create-tetra mijn-app`."*
+1. Open een **lege** map in de Claude Code app. **Prompt:** *"Maak een nieuw Tetra-project met `npx create-tetra mijn-app`."* De goedkeuring in de browser doe je zelf; daarna start de app vanzelf en blijft het commando draaien zolang de app draait.
 2. Zet `PROJECT_SETUP.md` en `CODE_REVIEW.md` in de nieuwe map `mijn-app/`.
 3. Open **`mijn-app`** in de app, start een nieuw gesprek en geef:
 
@@ -583,7 +616,7 @@ Bij Tetra laat je éérst de fundering neerzetten en geef je daarna dit bestand 
 
 Laat Claude jóú bevragen tot je idee glashelder is.
 
-> **Prompt:** Help mij een PRD te maken. Stel mij zóveel vragen over mijn idee, dat je precies weet wat ik écht wil. Ik wil maken: *[jouw idee]*. Schrijf het als `docs/PRD.md`, neem daarin over wat in `docs/plan.md` staat, verwijder `docs/plan.md` en pas de verwijzingen in CLAUDE.md, AGENTS.md en docs/README.md aan naar `docs/PRD.md`. Lees daarvoor eerst PROJECT_SETUP.md helemaal door.
+> **Prompt:** Help mij een PRD te maken. Stel mij zóveel vragen over mijn idee, dat je precies weet wat ik écht wil. Ik wil maken: *[jouw idee]*. Schrijf het in `docs/PRD.md` (Tetra heeft dat bestand al klaargezet; laat het statusblok bovenaan staan). Lees daarvoor eerst PROJECT_SETUP.md helemaal door.
 
 In de PRD splits je **twee lagen** (zie §21): de **zichtbare** laag (schermen) en de **onzichtbare** laag (auth, data, rechten, RLS). Benoem ook doelgroep, minimale functies en type app.
 
@@ -668,7 +701,7 @@ De bouwer beoordeelt zichzelf zelden goed. **Start een nieuw gesprek** in de Cla
 
 > **Prompt (in het nieuwe gesprek):** Bekijk PR #1 en analyseer deze. Gebruik CODE_REVIEW.md om het te beoordelen en zet je review op de PR.
 
-De review staat zichtbaar op de PR, anders telt hij niet.
+De review staat zichtbaar op de PR, anders telt hij niet. Geen GitHub-remote of geen tweede gesprek? Gebruik de minimale vervanging uit §13.
 
 ### Stap 7 — Verwerken
 
@@ -684,7 +717,7 @@ Nu ben jij aan de beurt.
 
 > **Prompt:** Start een test server backend/frontend, zodat ik de nieuwe functionaliteit kan testen.
 
-Open de link in je browser, log in met de testgebruiker (`dev@example.com` / `password123`) en probeer het zelf. Werkt iets niet zoals je wilt? Zeg het tegen Claude en ga terug naar stap 7.
+Open de link in je browser, log in met de gebruiker uit jouw `supabase/seed.sql` (in de fresh scaffold is dat de voorbeeldgebruiker `dev@example.com` / `password123`) en probeer het zelf. Werkt iets niet zoals je wilt? Zeg het tegen Claude en ga terug naar stap 7.
 
 ### Stap 9 — Merge / live
 

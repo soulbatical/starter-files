@@ -20,6 +20,13 @@ zelf, niet over de bouwmethodiek. Staan die bestanden er niet (een gewoon
 `create-tetra`-project): kijk dan naar `docs/tetra/BUILD-A-SYSTEM.md` en
 `docs/PRD.md` in dit project.
 
+## Begin met de app die de gebruiker wil bouwen
+
+Staat hier al een Tetra-app met een `package.json`, dan kun je meteen aan de
+gevraagde feature beginnen. Gebruik de scripts uit die manifestfile en de
+versiegebonden handleidingen in `docs/tetra/`. Kies bouwstenen die bij de app
+passen en voeg eigen schermen, features of integraties toe waar dat nodig is.
+
 ## 1. Tetra activeren en installeren
 
 `npx create-tetra .` (of `npx create-tetra mijn-app` in een lege map) vraagt een

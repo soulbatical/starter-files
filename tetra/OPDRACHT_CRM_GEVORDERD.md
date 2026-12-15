@@ -15,8 +15,8 @@ Geef deze opdracht samen met `PROJECT_SETUP.md` en `CODE_REVIEW.md` (Tetra-versi
 9. Sla je testmappen op in `~/tests`. Gebruik een duidelijke en consistente naamgeving en nummering waarin minimaal het gebruikte taalmodel en de gebruikte Tetra-versie staan, bijvoorbeeld:
 
    ```
-   ~/tests/001_claude-opus-5.5_tetra-core-0.21.24_crm-schildersbedrijf/
-   ~/tests/002_claude-opus-5.5_tetra-core-0.21.24_crm-schildersbedrijf/
+   ~/tests/001_claude-opus-5.5_tetra-core-0.34.2_crm-schildersbedrijf/
+   ~/tests/002_claude-opus-5.5_tetra-core-0.34.2_crm-schildersbedrijf/
    ```
 
 Succes!
