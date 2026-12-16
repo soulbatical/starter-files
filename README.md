@@ -20,7 +20,7 @@ Dezelfde inhoud staat ook als skills in deze repo, gebundeld in twee plugins (`p
 | Waar | Hoe |
 |---|---|
 | Claude Code | `/plugin marketplace add soulbatical/starter-files`, daarna `/plugin install vca-tetra@vibecodingacademy` (of `vca-standaard@vibecodingacademy`) |
-| Claude Desktop / claude.ai | Customize → Plugins → Add marketplace → `soulbatical/starter-files` |
+| Claude Desktop / claude.ai (als je account eigen marketplaces toestaat) | Customize → Plugins → Add marketplace → `soulbatical/starter-files` |
 | Losse skill | Customize → Skills → Upload a skill, met een zip uit `downloads/` (Code execution moet aan staan) |
 
 | Plugin | Skills |

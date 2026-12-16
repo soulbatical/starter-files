@@ -1,6 +1,6 @@
 ---
 name: vca-idee-naar-bouwtaken
-description: Werkproces 1 van Vibe Coding Academy — van een app-idee naar een PRD, design en een geordende lijst bouwtaken, voor projecten met een eigen Express-backend, Next.js en Supabase (zonder framework). Gebruik deze skill zodra iemand een nieuw app-project wil starten, "ik wil een app maken", een PRD wil schrijven, een idee wil uitwerken, een design wil importeren of het werk wil opdelen in taken — ook als ze het woord "werkproces" niet noemen. Gebruik voor Tetra-projecten vca-tetra-idee-naar-bouwtaken.
+description: Voor projecten zonder Tetra — werkproces 1 van Vibe Coding Academy, van een app-idee naar een PRD, design en een geordende lijst bouwtaken, voor projecten met een eigen Express-backend, Next.js en Supabase (zonder framework). Gebruik deze skill zodra iemand een nieuw app-project wil starten, "ik wil een app maken", een PRD wil schrijven, een idee wil uitwerken, een design wil importeren of het werk wil opdelen in taken — ook als ze het woord "werkproces" niet noemen. Gebruik voor Tetra-projecten vca-tetra-idee-naar-bouwtaken.
 ---
 
 # Van idee naar bouwtaken (werkproces 1)

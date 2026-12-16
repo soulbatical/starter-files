@@ -21,7 +21,7 @@ Elke ronde is **één taak, één branch, één PR**. De meeste lekken zitten ni
 8. **De gebruiker test zelf** in de browser met de gebruikers uit `supabase/seed.sql`.
 9. **Merge en live**. **Af = met eigen ogen op de live-URL gezien.**
 
-## Niet-onderhandelbaar (§9–11)
+## Niet-onderhandelbaar (PROJECT_SETUP §9–11, CODE_REVIEW §5)
 
 - Backend via `createApp()` en de juiste DB-helper: `userDB(req)` voor gebruikersroutes, `systemDB` alleen voor systeemwerk. Geen eigen `createClient` of `supabaseAdmin`.
 - Nooit `.tetra/generated/` met de hand aanpassen: de fix hoort in het manifest.
@@ -29,4 +29,4 @@ Elke ronde is **één taak, één branch, één PR**. De meeste lekken zitten ni
 - Frontend via `tetra-ui` en `--tetra-*` tokens, geen hardgecodeerde kleuren.
 - Geen secrets in code, chat of git; geen `any`, `@ts-ignore`, `--force` of `--no-verify`.
 
-Loop je tegen een beperking of fout in Tetra zelf aan, noteer die in `docs/tetra-feedback.md` (wat, reproductie, verwacht vs. werkelijk) in plaats van er stil omheen te bouwen.
+Loop je tegen een beperking of fout in Tetra zelf aan, noteer die (zoals de CRM-opdracht vraagt) in `docs/tetra-feedback.md` (wat, reproductie, verwacht vs. werkelijk) in plaats van er stil omheen te bouwen.

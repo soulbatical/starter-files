@@ -1,6 +1,6 @@
 ---
 name: vca-code-review
-description: Strenge maar begrijpelijke review van een pull request van een cursist van Vibe Coding Academy (Express + Next.js + Supabase), volgens CODE_REVIEW.md, met severity per bevinding, een vast eindoordeel op de PR en terugkoppeling in gewone taal. Gebruik deze skill zodra iemand vraagt een PR te bekijken, "review PR #1", "kijk mijn code na", "mag dit gemerged worden" of een tweede mening wil vóór de merge. Gebruik voor Tetra-projecten vca-tetra-code-review.
+description: Voor projecten zonder Tetra (eigen Express-backend, Next.js en Supabase) — strenge maar begrijpelijke review van een pull request van een cursist van Vibe Coding Academy, volgens CODE_REVIEW.md, met severity per bevinding, een vast eindoordeel op de PR en terugkoppeling in gewone taal. Gebruik deze skill zodra iemand vraagt een PR te bekijken, "review PR #1", "kijk mijn code na", "mag dit gemerged worden" of een tweede mening wil vóór de merge. Gebruik voor Tetra-projecten vca-tetra-code-review.
 ---
 
 # Code review van een PR (werkproces 2, stap 6)
@@ -11,7 +11,7 @@ De cursist kan niet beoordelen of een review echt is gebeurd. Jij bewaakt dat: s
 
 ## Werkwijze
 
-1. **Bekijk de echte PR**, niet de samenvatting van de cursist: `gh pr view`, `gh pr diff`, de checks. Geen GitHub-remote? Review de branch tegen main en schrijf het oordeel in `docs/reviews/<branch>.md` (met `/` vervangen door `-`).
+1. **Bekijk de echte PR**, niet de samenvatting van de cursist: `gh pr view`, `gh pr diff`, de checks.
 2. **Lees de bron vóór de code**: PRD-taak, Security.md, design.
 3. **Beoordeel van zwaar naar licht**: veiligheid → correctheid → scope → tests → naamgeving → onderhoud → database → docs. Elke bevinding: severity, `bestand:regel`, reden, concrete fix.
    - 🔴 blocker (onveilig of kapot), 🟠 moet fixen, 🔵 nit.
