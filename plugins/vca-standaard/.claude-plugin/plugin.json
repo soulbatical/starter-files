@@ -1,6 +1,6 @@
 {
   "name": "vca-standaard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vibe Coding Academy — van idee naar bouwtaken, bouwen per taak en code review (Express + Next.js + Supabase).",
   "author": {
     "name": "Vibe Coding Academy",
@@ -12,5 +12,6 @@
     "werkproces",
     "code review",
     "supabase"
-  ]
+  ],
+  "license": "CC-BY-ND-4.0"
 }
