@@ -1,0 +1,16 @@
+{
+  "name": "vca-tetra",
+  "version": "1.0.0",
+  "description": "Vibe Coding Academy — van idee naar bouwtaken, bouwen per taak, code review en de CRM-opdracht voor Tetra-projecten.",
+  "author": {
+    "name": "Vibe Coding Academy",
+    "url": "https://vibecodingacademy.nl"
+  },
+  "homepage": "https://soulbatical.github.io/starter-files/",
+  "keywords": [
+    "vibe coding",
+    "tetra",
+    "werkproces",
+    "code review"
+  ]
+}

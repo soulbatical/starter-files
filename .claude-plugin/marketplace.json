@@ -1,0 +1,17 @@
+{
+  "name": "vibecodingacademy",
+  "owner": { "name": "Vibe Coding Academy", "url": "https://vibecodingacademy.nl" },
+  "metadata": { "description": "Skills van Vibe Coding Academy: het werkproces van idee naar live, en code review, voor projecten met en zonder Tetra." },
+  "plugins": [
+    {
+      "name": "vca-standaard",
+      "source": "./plugins/vca-standaard",
+      "description": "Werkproces 1 en 2 en code review voor projecten met een eigen Express-backend, Next.js en Supabase."
+    },
+    {
+      "name": "vca-tetra",
+      "source": "./plugins/vca-tetra",
+      "description": "Werkproces 1 en 2, code review en de CRM-oefenopdracht voor projecten op Tetra (create-tetra 0.2)."
+    }
+  ]
+}

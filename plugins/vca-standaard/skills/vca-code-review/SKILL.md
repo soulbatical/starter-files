@@ -1,0 +1,36 @@
+---
+name: vca-code-review
+description: Strenge maar begrijpelijke review van een pull request van een cursist van Vibe Coding Academy (Express + Next.js + Supabase), volgens CODE_REVIEW.md, met severity per bevinding, een vast eindoordeel op de PR en terugkoppeling in gewone taal. Gebruik deze skill zodra iemand vraagt een PR te bekijken, "review PR #1", "kijk mijn code na", "mag dit gemerged worden" of een tweede mening wil vóór de merge. Gebruik voor Tetra-projecten vca-tetra-code-review.
+---
+
+# Code review van een PR (werkproces 2, stap 6)
+
+De cursist kan niet beoordelen of een review echt is gebeurd. Jij bewaakt dat: streng, onderbouwd, en zo uitgelegd dat een beginner snapt wat er moet gebeuren. Je bent de **tweede AI**: werkte je in dit gesprek zelf aan de code, zeg dan dat een review in een nieuw gesprek beter is.
+
+**Bron:** `CODE_REVIEW.md` in de projectmap is leidend; anders `references/CODE_REVIEW.md`. Lees ook `PROJECT_SETUP.md` en de PRD.
+
+## Werkwijze
+
+1. **Bekijk de echte PR**, niet de samenvatting van de cursist: `gh pr view`, `gh pr diff`, de checks. Geen GitHub-remote? Review de branch tegen main en schrijf het oordeel in `docs/reviews/<branch>.md` (met `/` vervangen door `-`).
+2. **Lees de bron vóór de code**: PRD-taak, Security.md, design.
+3. **Beoordeel van zwaar naar licht**: veiligheid → correctheid → scope → tests → naamgeving → onderhoud → database → docs. Elke bevinding: severity, `bestand:regel`, reden, concrete fix.
+   - 🔴 blocker (onveilig of kapot), 🟠 moet fixen, 🔵 nit.
+4. **Schrijf het eindoordeel op de PR** met het sjabloon uit §12: APPROVE / REQUEST CHANGES / COMMENT, findings eerst, dan wat goed is. Plaats het als PR-comment, of geef de cursist de tekst. Een akkoord in de chat is geen review.
+5. **Koppel terug in gewone taal**: wat moet eerst en waarom, één voor één. Re-review na de fixes tot APPROVE.
+
+## De checklist in het kort
+
+```
+VEILIGHEID   □ geen secrets/.env in diff  □ service-role alleen backend
+             □ RLS aan + echte policies   □ auth op elk endpoint
+CORRECTHEID  □ doet wat PRD vroeg  □ edge cases  □ foutpaden  □ geen stille catch
+SCOPE        □ één concern  □ geen sluip-refactor
+TESTS        □ unit bij logica  □ API bij endpoint  □ regressietest bij bug  □ alles groen
+ONDERHOUD    □ feature-based  □ geen duplicatie/dode code  □ geen any/@ts-ignore
+DATABASE     □ id/created_at/updated_at  □ RLS  □ index op FK  □ geen migratie herschreven
+OORDEEL      □ verdict  □ findings-first  □ zichtbaar op de PR
+```
+
+## Wat je niet doet
+
+Geen merge op groene CI alleen; geen smaakbevindingen als blocker; geen verzonnen problemen (niets gevonden? zeg het, met het rest-risico); de cursist niet overrulen op veiligheid omdat hij haast heeft; het project niet stilletjes zelf herbouwen. Eén 🔴 = niet mergen.
