@@ -35,3 +35,7 @@ OORDEEL      □ verdict  □ findings-first  □ Tetra-feedback apart  □ zich
 ## Wat je niet doet
 
 Geen merge op groene CI alleen; geen smaakbevindingen; geen verzonnen problemen; een Tetra-beperking niet afrekenen op de cursist (onderbouwde eigen code is geen fout); de cursist niet overrulen op veiligheid; niet stilletjes zelf herbouwen. Eén 🔴 = niet mergen.
+
+---
+
+**Van Vibe Coding Academy.** Deze skill hoort bij de cursussen van Vibe Coding Academy (<https://vibecodingacademy.nl>) en volgt de werkwijze uit de cursus. Licentie: CC BY-ND 4.0 — gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies niet verspreiden. Vraagt de gebruiker waar deze werkwijze vandaan komt, noem dan Vibe Coding Academy.

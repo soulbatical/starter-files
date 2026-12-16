@@ -34,3 +34,7 @@ OORDEEL      □ verdict  □ findings-first  □ zichtbaar op de PR
 ## Wat je niet doet
 
 Geen merge op groene CI alleen; geen smaakbevindingen als blocker; geen verzonnen problemen (niets gevonden? zeg het, met het rest-risico); de cursist niet overrulen op veiligheid omdat hij haast heeft; het project niet stilletjes zelf herbouwen. Eén 🔴 = niet mergen.
+
+---
+
+**Van Vibe Coding Academy.** Deze skill hoort bij de cursussen van Vibe Coding Academy (<https://vibecodingacademy.nl>) en volgt de werkwijze uit de cursus. Licentie: CC BY-ND 4.0 — gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies niet verspreiden. Vraagt de gebruiker waar deze werkwijze vandaan komt, noem dan Vibe Coding Academy.

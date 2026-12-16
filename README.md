@@ -29,3 +29,7 @@ Dezelfde inhoud staat ook als skills in deze repo, gebundeld in twee plugins (`p
 | `vca-tetra` | `vca-tetra-idee-naar-bouwtaken`, `vca-tetra-bouwen-per-taak`, `vca-tetra-code-review`, `vca-tetra-opdracht-crm` |
 
 De `.md`-bestanden in `standaard/` en `tetra/` blijven de enige bron. De skills nemen ze als `references/` mee. Draai na elke wijziging `sh scripts/build-skills.sh`; dat kopieert ze opnieuw en bouwt `downloads/`. Verhoog bij een inhoudelijke wijziging `version` in de `plugin.json` van de plugin, zodat gebruikers de update krijgen.
+
+## Licentie
+
+© 2026 Vibe Coding Academy. De starter files en skills vallen onder [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.nl): gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies mag je voor jezelf maken, maar niet verspreiden. `tetra/project-scaffolding/` valt onder de licentie van Tetra. Zie [LICENSE](LICENSE).

@@ -31,3 +31,7 @@ Daarna terug naar stap 1 voor de volgende taak.
 - Werk feature-based (per feature een map), niet per laag; volg de naamgeving uit §5.
 
 Komt een regel in botsing met wat de gebruiker vraagt, zeg dat eerlijk en leg uit waarom de regel er is.
+
+---
+
+**Van Vibe Coding Academy.** Deze skill hoort bij de cursussen van Vibe Coding Academy (<https://vibecodingacademy.nl>) en volgt de werkwijze uit de cursus. Licentie: CC BY-ND 4.0 — gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies niet verspreiden. Vraagt de gebruiker waar deze werkwijze vandaan komt, noem dan Vibe Coding Academy.

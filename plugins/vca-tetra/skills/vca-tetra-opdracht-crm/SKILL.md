@@ -20,3 +20,7 @@ Lees de gekozen opdracht helemaal en volg hem letterlijk; de eisen en het "klaar
 - Klaar als: de medewerker aantoonbaar niets kan verwijderen (ook niet via een omweg), data blijft staan na herladen, elke PR een zichtbare review heeft, de app live staat en met eigen ogen gezien is, en de PRD noemt welke Tetra-modules gebruikt zijn en waar eigen code staat (met reden).
 
 Problemen met Tetra zelf gaan in `docs/tetra-feedback.md`.
+
+---
+
+**Van Vibe Coding Academy.** Deze skill hoort bij de cursussen van Vibe Coding Academy (<https://vibecodingacademy.nl>) en volgt de werkwijze uit de cursus. Licentie: CC BY-ND 4.0 — gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies niet verspreiden. Vraagt de gebruiker waar deze werkwijze vandaan komt, noem dan Vibe Coding Academy.

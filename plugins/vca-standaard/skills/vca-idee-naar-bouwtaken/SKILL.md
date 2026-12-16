@@ -29,3 +29,7 @@ Daarna begint per taak werkproces 2: skill `vca-bouwen-per-taak`.
 - **Geen code in werkproces 1**, behalve het neerzetten van de basisstructuur als de gebruiker dat vraagt.
 - **Geheimen nooit in chat of git.** Alleen `.env.example` met lege waarden komt in git.
 - De exacte prompts per stap staan in `references/PROJECT_SETUP.md`, Deel 3 ("De prompts per stap"); lees §19–24 voor de twee lagen, design-gate, mapping-tabel, auth en de takenvolgorde.
+
+---
+
+**Van Vibe Coding Academy.** Deze skill hoort bij de cursussen van Vibe Coding Academy (<https://vibecodingacademy.nl>) en volgt de werkwijze uit de cursus. Licentie: CC BY-ND 4.0 — gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies niet verspreiden. Vraagt de gebruiker waar deze werkwijze vandaan komt, noem dan Vibe Coding Academy.

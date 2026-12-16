@@ -1,6 +1,6 @@
 {
   "name": "vca-tetra",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vibe Coding Academy — van idee naar bouwtaken, bouwen per taak, code review en de CRM-opdracht voor Tetra-projecten.",
   "author": {
     "name": "Vibe Coding Academy",
@@ -12,5 +12,6 @@
     "tetra",
     "werkproces",
     "code review"
-  ]
+  ],
+  "license": "CC-BY-ND-4.0"
 }

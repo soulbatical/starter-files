@@ -30,3 +30,7 @@ Elke ronde is **één taak, één branch, één PR**. De meeste lekken zitten ni
 - Geen secrets in code, chat of git; geen `any`, `@ts-ignore`, `--force` of `--no-verify`.
 
 Loop je tegen een beperking of fout in Tetra zelf aan, noteer die (zoals de CRM-opdracht vraagt) in `docs/tetra-feedback.md` (wat, reproductie, verwacht vs. werkelijk) in plaats van er stil omheen te bouwen.
+
+---
+
+**Van Vibe Coding Academy.** Deze skill hoort bij de cursussen van Vibe Coding Academy (<https://vibecodingacademy.nl>) en volgt de werkwijze uit de cursus. Licentie: CC BY-ND 4.0 — gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies niet verspreiden. Vraagt de gebruiker waar deze werkwijze vandaan komt, noem dan Vibe Coding Academy.

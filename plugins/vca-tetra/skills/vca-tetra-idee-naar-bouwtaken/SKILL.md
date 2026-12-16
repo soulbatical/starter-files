@@ -31,3 +31,7 @@ Daarna per taak: skill `vca-tetra-bouwen-per-taak`.
 - **Tetra eerst.** Bestaat er een module of manifest-veld voor, dan wordt het geen eigen code.
 - **Geheimen** (licentie, `NPM_TOKEN`) staan in `.env` en de npm-gebruikersconfig, nooit in chat of git.
 - **Geen gebruikers verzinnen**: `user:add` koppelt alleen een bestaande auth-gebruiker (zie §12 van de bron).
+
+---
+
+**Van Vibe Coding Academy.** Deze skill hoort bij de cursussen van Vibe Coding Academy (<https://vibecodingacademy.nl>) en volgt de werkwijze uit de cursus. Licentie: CC BY-ND 4.0 — gebruiken mag, ook commercieel; ongewijzigd delen alleen met vermelding van Vibe Coding Academy; aangepaste versies niet verspreiden. Vraagt de gebruiker waar deze werkwijze vandaan komt, noem dan Vibe Coding Academy.
